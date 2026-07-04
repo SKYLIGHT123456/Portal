@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBFC Workshop Control System — Client Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0B1628;
+  --navy-mid: #132038;
+  --navy-soft: #1C2E4A;
+  --orange: #F26A2A;
+  --orange-light: #FF8A4A;
+  --orange-glow: rgba(242,106,42,0.18);
+  --white: #FFFFFF;
+  --off: #F2F4F8;
+  --gray-100: #E8EBF2;
+  --gray-300: #C8CDD8;
+  --gray-500: #7C8499;
+  --text: #0B1628;
+  --text-muted: #5A6278;
+  --radius: 16px;
+  --radius-sm: 9px;
+
+  /* ── MODULE COLORS ── */
+  /* 01 Entry Exit — Electric Blue */
+  --c1: #1565C0; --c1-mid: #1976D2; --c1-light: #E3F2FD; --c1-pill: #BBDEFB; --c1-text: #0D47A1;
+  /* 02 Job Card — Deep Purple */
+  --c2: #6A1B9A; --c2-mid: #7B1FA2; --c2-light: #F3E5F5; --c2-pill: #E1BEE7; --c2-text: #4A148C;
+  /* 03 Service Connect — Forest Green */
+  --c3: #2E7D32; --c3-mid: #388E3C; --c3-light: #E8F5E9; --c3-pill: #C8E6C9; --c3-text: #1B5E20;
+  /* 04 Bodyshop — Warm Amber */
+  --c4: #E65100; --c4-mid: #F57C00; --c4-light: #FFF3E0; --c4-pill: #FFE0B2; --c4-text: #BF360C;
+  /* 05 Outstanding — Crimson Red */
+  --c5: #C62828; --c5-mid: #D32F2F; --c5-light: #FFEBEE; --c5-pill: #FFCDD2; --c5-text: #B71C1C;
+  /* 06 PSF Complaint — Teal */
+  --c6: #00695C; --c6-mid: #00796B; --c6-light: #E0F2F1; --c6-pill: #B2DFDB; --c6-text: #004D40;
+  /* 07 Manpower — Indigo */
+  --c7: #283593; --c7-mid: #303F9F; --c7-light: #E8EAF6; --c7-pill: #C5CAE9; --c7-text: #1A237E;
+  /* 08 Spare Parts — Deep Teal-Blue */
+  --c8: #00838F; --c8-mid: #0097A7; --c8-light: #E0F7FA; --c8-pill: #B2EBF2; --c8-text: #006064;
+  /* 09 WhatsApp — WhatsApp Green */
+  --c9: #1B7F37; --c9-mid: #25A244; --c9-light: #E6F4EA; --c9-pill: #B8E5C3; --c9-text: #145228;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--off); color: var(--text); min-height: 100vh; }
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--navy);
+  padding: 0 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px; position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.topbar-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.topbar-logo {
+  background: var(--orange); color: #fff;
+  font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800;
+  padding: 5px 10px; border-radius: 6px; letter-spacing: .03em;
+}
+.topbar-name { color: #fff; font-size: 13px; font-weight: 500; opacity: .85; letter-spacing: .02em; }
+.topbar-nav { display: flex; gap: 6px; list-style: none; }
+.topbar-nav a {
+  color: rgba(255,255,255,.65); text-decoration: none;
+  font-size: 12.5px; font-weight: 500; padding: 6px 12px;
+  border-radius: 6px; transition: background .15s, color .15s;
+}
+.topbar-nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.topbar-contact { display: flex; align-items: center; gap: 8px; }
+.topbar-contact span { font-size: 12px; color: rgba(255,255,255,.5); }
+@keyframes pulse { 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:.5; transform:scale(.7); } }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy); padding: 4rem 2.5rem 3rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -80px; right: -80px;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(242,106,42,.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242,106,42,.4), transparent);
+}
+.hero-inner { max-width: 800px; position: relative; z-index: 1; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--orange-glow); border: 1px solid rgba(242,106,42,.3);
+  color: var(--orange-light); font-size: 11.5px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 20px; margin-bottom: 20px;
+}
+.hero-eyebrow-dot {
+  width: 6px; height: 6px; background: var(--orange);
+  border-radius: 50%; animation: pulse 2s infinite;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif; font-size: 44px; font-weight: 800;
+  color: #fff; line-height: 1.12; margin-bottom: 16px; letter-spacing: -.025em;
+}
+.hero h1 span { color: var(--orange); }
+.hero-sub { font-size: 16px; color: rgba(255,255,255,.6); line-height: 1.65; max-width: 580px; margin-bottom: 32px; }
+.hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+.hero-stat-val { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: var(--orange); line-height: 1; }
+.hero-stat-lbl { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 4px; letter-spacing: .04em; }
+.hero-stat-divider { width: 1px; background: rgba(255,255,255,.1); align-self: stretch; }
+
+/* ── COLOR LEGEND ── */
+.legend-bar {
+  background: var(--navy-mid); border-top: 1px solid rgba(255,255,255,.07);
+  padding: .75rem 2.5rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.legend-label { font-size: 11px; color: rgba(255,255,255,.35); font-weight: 500; margin-right: 6px; letter-spacing: .06em; text-transform: uppercase; }
+.legend-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+  color: #fff; white-space: nowrap; opacity: .9;
+}
+.legend-chip span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.6); flex-shrink: 0; }
+
+/* ── WRAPPER ── */
+.wrapper { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+/* ── SECTION ── */
+.section { padding: 3rem 0; }
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-100);
+}
+.section-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+.section-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.section-note { font-size: 12.5px; color: var(--text-muted); }
+
+/* ── MODULE GRID ── */
+.module-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+
+.module-card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+  display: flex; flex-direction: column;
+  /* Bold left accent bar */
+  border-left-width: 4px;
+  border-left-style: solid;
+}
+.module-card:hover {
+  box-shadow: 0 10px 36px rgba(11,22,40,.12);
+  transform: translateY(-3px);
+}
+
+.module-card-header { padding: 1.25rem 1.25rem 1rem; display: flex; align-items: flex-start; gap: 12px; }
+.module-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 20px; font-weight: 700;
+  font-family: 'Syne', sans-serif; letter-spacing: .01em;
+}
+.module-meta { flex: 1; }
+.module-num { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 3px; }
+.module-name { font-size: 15.5px; font-weight: 600; color: var(--text); line-height: 1.25; }
+
+.module-desc { font-size: 13px; color: var(--text-muted); line-height: 1.55; padding: 0 1.25rem 1rem; flex: 1; }
+
+.module-pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 1.25rem .9rem; }
+.pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+
+.module-footer {
+  border-top: 1px solid var(--gray-100);
+  padding: .9rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.module-url { font-size: 11px; color: var(--gray-500); font-family: monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+.open-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: #fff; text-decoration: none;
+  font-size: 12.5px; font-weight: 600; padding: 7px 14px;
+  border-radius: var(--radius-sm); transition: filter .15s; white-space: nowrap; flex-shrink: 0;
+}
+.open-btn:hover { filter: brightness(1.15); }
+.open-btn svg { width: 12px; height: 12px; }
+
+/* ── PER-MODULE COLOR CLASSES ── */
+/* 01 Blue */
+.m1 { border-left-color: var(--c1); }
+.m1 .module-icon { background: var(--c1-light); color: var(--c1); }
+.m1 .module-num { color: var(--c1-mid); }
+.m1 .pill { background: var(--c1-pill); color: var(--c1-text); }
+.m1 .module-footer { background: var(--c1-light); }
+.m1 .open-btn { background: var(--c1); }
+.m1 .module-card-header { border-bottom: 0; }
+
+/* 02 Purple */
+.m2 { border-left-color: var(--c2); }
+.m2 .module-icon { background: var(--c2-light); color: var(--c2); }
+.m2 .module-num { color: var(--c2-mid); }
+.m2 .pill { background: var(--c2-pill); color: var(--c2-text); }
+.m2 .module-footer { background: var(--c2-light); }
+.m2 .open-btn { background: var(--c2); }
+
+/* 03 Green */
+.m3 { border-left-color: var(--c3); }
+.m3 .module-icon { background: var(--c3-light); color: var(--c3); }
+.m3 .module-num { color: var(--c3-mid); }
+.m3 .pill { background: var(--c3-pill); color: var(--c3-text); }
+.m3 .module-footer { background: var(--c3-light); }
+.m3 .open-btn { background: var(--c3); }
+
+/* 04 Amber/Orange */
+.m4 { border-left-color: var(--c4); }
+.m4 .module-icon { background: var(--c4-light); color: var(--c4); }
+.m4 .module-num { color: var(--c4-mid); }
+.m4 .pill { background: var(--c4-pill); color: var(--c4-text); }
+.m4 .module-footer { background: var(--c4-light); }
+.m4 .open-btn { background: var(--c4); }
+
+/* 05 Red */
+.m5 { border-left-color: var(--c5); }
+.m5 .module-icon { background: var(--c5-light); color: var(--c5); }
+.m5 .module-num { color: var(--c5-mid); }
+.m5 .pill { background: var(--c5-pill); color: var(--c5-text); }
+.m5 .module-footer { background: var(--c5-light); }
+.m5 .open-btn { background: var(--c5); }
+
+/* 06 Teal */
+.m6 { border-left-color: var(--c6); }
+.m6 .module-icon { background: var(--c6-light); color: var(--c6); }
+.m6 .module-num { color: var(--c6-mid); }
+.m6 .pill { background: var(--c6-pill); color: var(--c6-text); }
+.m6 .module-footer { background: var(--c6-light); }
+.m6 .open-btn { background: var(--c6); }
+
+/* 07 Indigo */
+.m7 { border-left-color: var(--c7); }
+.m7 .module-icon { background: var(--c7-light); color: var(--c7); }
+.m7 .module-num { color: var(--c7-mid); }
+.m7 .pill { background: var(--c7-pill); color: var(--c7-text); }
+.m7 .module-footer { background: var(--c7-light); }
+.m7 .open-btn { background: var(--c7); }
+
+/* 08 Cyan */
+.m8 { border-left-color: var(--c8); }
+.m8 .module-icon { background: var(--c8-light); color: var(--c8); }
+.m8 .module-num { color: var(--c8-mid); }
+.m8 .pill { background: var(--c8-pill); color: var(--c8-text); }
+.m8 .module-footer { background: var(--c8-light); }
+.m8 .open-btn { background: var(--c8); }
+
+/* 09 WA Green */
+.m9 { border-left-color: var(--c9); }
+.m9 .module-icon { background: var(--c9-light); color: var(--c9); }
+.m9 .module-num { color: var(--c9-mid); }
+.m9 .pill { background: var(--c9-pill); color: var(--c9-text); }
+.m9 .module-footer { background: var(--c9-light); }
+.m9 .open-btn { background: var(--c9); }
+
+/* ── IFRAME SECTION ── */
+.iframe-section { padding: 2.5rem 0; }
+.iframe-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+
+.tab-btn {
+  font-size: 12px; font-weight: 600; padding: 7px 15px;
+  border-radius: 8px; border: 2px solid transparent;
+  background: var(--white); cursor: pointer;
+  transition: all .18s; white-space: nowrap;
+  color: var(--text-muted);
+  border-color: var(--gray-100);
+}
+.tab-btn:hover { border-color: var(--gray-300); color: var(--text); }
+
+/* Each tab gets its module color on active */
+.tab-btn.tb1.active { background: var(--c1); border-color: var(--c1); color: #fff; }
+.tab-btn.tb1:hover:not(.active) { border-color: var(--c1); color: var(--c1); }
+.tab-btn.tb2.active { background: var(--c2); border-color: var(--c2); color: #fff; }
+.tab-btn.tb2:hover:not(.active) { border-color: var(--c2); color: var(--c2); }
+.tab-btn.tb3.active { background: var(--c3); border-color: var(--c3); color: #fff; }
+.tab-btn.tb3:hover:not(.active) { border-color: var(--c3); color: var(--c3); }
+.tab-btn.tb4.active { background: var(--c4); border-color: var(--c4); color: #fff; }
+.tab-btn.tb4:hover:not(.active) { border-color: var(--c4); color: var(--c4); }
+.tab-btn.tb5.active { background: var(--c5); border-color: var(--c5); color: #fff; }
+.tab-btn.tb5:hover:not(.active) { border-color: var(--c5); color: var(--c5); }
+.tab-btn.tb6.active { background: var(--c6); border-color: var(--c6); color: #fff; }
+.tab-btn.tb6:hover:not(.active) { border-color: var(--c6); color: var(--c6); }
+.tab-btn.tb7.active { background: var(--c7); border-color: var(--c7); color: #fff; }
+.tab-btn.tb7:hover:not(.active) { border-color: var(--c7); color: var(--c7); }
+.tab-btn.tb8.active { background: var(--c8); border-color: var(--c8); color: #fff; }
+.tab-btn.tb8:hover:not(.active) { border-color: var(--c8); color: var(--c8); }
+.tab-btn.tb9.active { background: var(--c9); border-color: var(--c9); color: #fff; }
+.tab-btn.tb9:hover:not(.active) { border-color: var(--c9); color: var(--c9); }
+
+.iframe-panel { display: none; background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius); overflow: hidden; }
+.iframe-panel.active { display: block; }
+
+.iframe-topbar {
+  padding: .8rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.iframe-topbar-title {
+  font-size: 13px; font-weight: 600; color: #fff;
+  display: flex; align-items: center; gap: 8px;
+}
+.iframe-topbar-title .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.7); animation: pulse 2s infinite;
+}
+.iframe-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: rgba(255,255,255,.8); font-size: 12px; text-decoration: none;
+  padding: 5px 12px; border: 1px solid rgba(255,255,255,.25);
+  border-radius: 6px; transition: all .15s; font-weight: 500;
+}
+.iframe-link:hover { background: rgba(255,255,255,.15); color: #fff; }
+
+/* Each panel gets its module color topbar */
+.p1 .iframe-topbar { background: var(--c1); }
+.p2 .iframe-topbar { background: var(--c2); }
+.p3 .iframe-topbar { background: var(--c3); }
+.p4 .iframe-topbar { background: var(--c4); }
+.p5 .iframe-topbar { background: var(--c5); }
+.p6 .iframe-topbar { background: var(--c6); }
+.p7 .iframe-topbar { background: var(--c7); }
+.p8 .iframe-topbar { background: var(--c8); }
+.p9 .iframe-topbar { background: var(--c9); }
+
+.iframe-notice {
+  padding: .65rem 1.25rem; font-size: 12.5px;
+  display: flex; align-items: center; gap: 7px;
+  border-bottom: 1px solid;
+}
+.p1 .iframe-notice { background: var(--c1-light); color: var(--c1-text); border-color: var(--c1-pill); }
+.p2 .iframe-notice { background: var(--c2-light); color: var(--c2-text); border-color: var(--c2-pill); }
+.p3 .iframe-notice { background: var(--c3-light); color: var(--c3-text); border-color: var(--c3-pill); }
+.p4 .iframe-notice { background: var(--c4-light); color: var(--c4-text); border-color: var(--c4-pill); }
+.p5 .iframe-notice { background: var(--c5-light); color: var(--c5-text); border-color: var(--c5-pill); }
+.p6 .iframe-notice { background: var(--c6-light); color: var(--c6-text); border-color: var(--c6-pill); }
+.p7 .iframe-notice { background: var(--c7-light); color: var(--c7-text); border-color: var(--c7-pill); }
+.p8 .iframe-notice { background: var(--c8-light); color: var(--c8-text); border-color: var(--c8-pill); }
+.p9 .iframe-notice { background: var(--c9-light); color: var(--c9-text); border-color: var(--c9-pill); }
+
+.sheet-embed { display: block; width: 100%; height: 600px; border: none; }
+
+.app-placeholder {
+  padding: 3rem 2rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+}
+.app-placeholder-icon {
+  width: 64px; height: 64px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+}
+.p1 .app-placeholder-icon { background: var(--c1-light); }
+.p2 .app-placeholder-icon { background: var(--c2-light); }
+.p3 .app-placeholder-icon { background: var(--c3-light); }
+.p9 .app-placeholder-icon { background: var(--c9-light); }
+
+.app-placeholder h3 { font-size: 18px; font-weight: 600; color: var(--text); }
+.app-placeholder p { font-size: 14px; color: var(--text-muted); max-width: 420px; line-height: 1.6; }
+.open-app-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
+  padding: 10px 22px; border-radius: 10px; transition: filter .15s; margin-top: .5rem;
+}
+.open-app-btn:hover { filter: brightness(1.12); }
+.p1 .open-app-btn { background: var(--c1); }
+.p2 .open-app-btn { background: var(--c2); }
+.p3 .open-app-btn { background: var(--c3); }
+.p9 .open-app-btn { background: var(--c9); }
+
+/* ── ROI STRIP ── */
+.roi-strip { background: var(--navy); padding: 3rem 2.5rem; margin-top: 1rem; }
+.roi-inner { max-width: 1100px; margin: 0 auto; }
+.roi-title {
+  font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700;
+  color: #fff; margin-bottom: 1.5rem; text-align: center;
+}
+.roi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.roi-card {
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px; padding: 1.2rem 1rem; text-align: center;
+  transition: background .2s;
+}
+.roi-card:hover { background: rgba(255,255,255,.08); }
+.roi-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--orange); margin-bottom: 4px; }
+.roi-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.8); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+.roi-desc { font-size: 11.5px; color: rgba(255,255,255,.4); line-height: 1.5; }
+
+/* ── FOOTER ── */
+.footer {
+  background: #070E1A; padding: 1.5rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.footer-brand { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: rgba(255,255,255,.8); }
+.footer-contact { display: flex; gap: 18px; }
+.footer-contact a { color: rgba(255,255,255,.45); text-decoration: none; font-size: 12.5px; transition: color .15s; }
+.footer-contact a:hover { color: var(--orange); }
+.footer-copy { font-size: 11.5px; color: rgba(255,255,255,.25); }
+
+/* ── FADE IN ANIMATION ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+.module-card { animation: fadeUp .4s ease both; }
+.module-card:nth-child(1){animation-delay:.05s} .module-card:nth-child(2){animation-delay:.1s}
+.module-card:nth-child(3){animation-delay:.15s} .module-card:nth-child(4){animation-delay:.2s}
+.module-card:nth-child(5){animation-delay:.25s} .module-card:nth-child(6){animation-delay:.3s}
+.module-card:nth-child(7){animation-delay:.35s} .module-card:nth-child(8){animation-delay:.4s}
+.module-card:nth-child(9){animation-delay:.45s}
+
+@media (prefers-reduced-motion:reduce) { .module-card { animation:none; } .hero-eyebrow-dot,.dot { animation:none; } }
+
+/* ── TICKER ── */
+.ticker-wrap {
+  background: #0D1E35; overflow: hidden; padding: 0;
+  border-top: 1px solid rgba(255,255,255,.06);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.ticker-track {
+  display: flex; gap: 0; white-space: nowrap;
+  animation: ticker 40s linear infinite;
+}
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tick {
+  display: inline-block; padding: 10px 40px; font-size: 12.5px; font-weight: 600;
+  border-right: 1px solid rgba(255,255,255,.08); white-space: nowrap;
+}
+.tick-red { color: #FF7070; }
+.tick-orange { color: #FFB347; }
+.tick-green { color: #66D98E; }
+.tick-blue { color: #6FB3FF; }
+.tick-purple { color: #C9A8FF; }
+.tick-teal { color: #5DDEC8; }
+
+/* ── EXPANDED ROI ── */
+.roi-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 12px; text-align: center;
+}
+.roi-title {
+  font-family: 'Syne', sans-serif; font-size: 34px; font-weight: 800;
+  color: #fff; margin-bottom: 12px; text-align: center; line-height: 1.15;
+}
+.roi-sub {
+  font-size: 14px; color: rgba(255,255,255,.45); text-align: center;
+  max-width: 560px; margin: 0 auto 2.5rem; line-height: 1.6;
+}
+.roi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 2.5rem; }
+.roi-card {
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px; padding: 1.3rem 1rem; text-align: center; transition: background .2s, border-color .2s;
+}
+.roi-card:hover { background: rgba(255,255,255,.08); border-color: rgba(242,106,42,.25); }
+.roi-highlight {
+  background: rgba(242,106,42,.1); border-color: rgba(242,106,42,.35);
+}
+.roi-highlight:hover { background: rgba(242,106,42,.16); }
+.roi-icon { font-size: 22px; margin-bottom: 8px; }
+.roi-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--orange); margin-bottom: 4px; }
+.roi-highlight .roi-num { color: #FFB347; font-size: 32px; }
+.roi-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.85); margin-bottom: 7px; text-transform: uppercase; letter-spacing: .05em; }
+.roi-desc { font-size: 11.5px; color: rgba(255,255,255,.4); line-height: 1.5; }
+
+/* CTA Box */
+.roi-cta-box {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap;
+  background: rgba(242,106,42,.12); border: 1px solid rgba(242,106,42,.3);
+  border-radius: 16px; padding: 1.75rem 2rem;
+}
+.roi-cta-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.roi-cta-sub { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.6; max-width: 460px; }
+.roi-cta-right { display: flex; gap: 12px; flex-wrap: wrap; flex-shrink: 0; }
+.roi-cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--orange); color: #fff; text-decoration: none;
+  font-size: 13.5px; font-weight: 700; padding: 11px 22px;
+  border-radius: 10px; transition: filter .15s; white-space: nowrap;
+}
+.roi-cta-btn:hover { filter: brightness(1.12); }
+.roi-cta-btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: rgba(255,255,255,.8); text-decoration: none;
+  font-size: 13.5px; font-weight: 600; padding: 11px 22px;
+  border: 1px solid rgba(255,255,255,.25); border-radius: 10px; transition: all .15s; white-space: nowrap;
+}
+.roi-cta-btn-outline:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .topbar { padding:0 1rem; }
+  .topbar-nav { display:none; }
+  .hero { padding:2.5rem 1rem 2rem; }
+  .hero h1 { font-size:30px; }
+  .wrapper { padding:0 1rem; }
+  .legend-bar { padding:.65rem 1rem; }
+  .footer { padding:1.5rem 1rem; flex-direction:column; }
+  .module-grid { grid-template-columns:1fr; }
+  .roi-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <a class="topbar-brand" href="#">
+    <div class="topbar-logo">TBFC</div>
+    <span class="topbar-name">Workshop Control System</span>
+  </a>
+  <ul class="topbar-nav">
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#live">Live Preview</a></li>
+    <li><a href="#roi">ROI</a></li>
+  </ul>
+  <div class="topbar-contact">
+    <span>+91 77039 16454</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Client Demo — Live Systems
+    </div>
+    <h1>Stop losing money.<br><span>Start running a tighter dealership.</span></h1>
+    <p class="hero-sub">Most dealerships lose ₹8–15 lakh every month to unbilled jobs, rejected OEM claims, and untracked parts. TBFC plugs every leak — gate to delivery, every rupee accounted for.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">↓ 98%</div>
+        <div class="hero-stat-lbl">OEM claim rejections</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">₹0</div>
+        <div class="hero-stat-lbl">Unbilled job leakage</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">100+</div>
+        <div class="hero-stat-lbl">Live dealerships</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">Tata · Hyundai · Mahindra · Kia · MG</div>
+        <div class="hero-stat-lbl">Trusted OEMs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR LEGEND -->
+<div class="legend-bar">
+  <span class="legend-label">Module colors:</span>
+  <span class="legend-chip" style="background:var(--c1)"><span></span> Entry Exit</span>
+  <span class="legend-chip" style="background:var(--c2)"><span></span> Job Card &amp; Claims</span>
+  <span class="legend-chip" style="background:var(--c3)"><span></span> Service Connect</span>
+  <span class="legend-chip" style="background:var(--c4)"><span></span> Bodyshop</span>
+  <span class="legend-chip" style="background:var(--c5)"><span></span> Outstanding</span>
+  <span class="legend-chip" style="background:var(--c6)"><span></span> PSF / Complaints</span>
+  <span class="legend-chip" style="background:var(--c7)"><span></span> Manpower</span>
+  <span class="legend-chip" style="background:var(--c8)"><span></span> Spare Parts</span>
+  <span class="legend-chip" style="background:var(--c9)"><span></span> WhatsApp</span>
+</div>
+
+<!-- IMPACT TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="tick tick-red">⚠ Avg dealership loses ₹10L+/month to unbilled jobs</span>
+    <span class="tick tick-orange">📋 OEM claim rejections cost ₹2–5L per quarter</span>
+    <span class="tick tick-green">✓ TBFC clients recover 98% of warranty value submitted</span>
+    <span class="tick tick-blue">🚗 Gate leakage = vehicles leaving without job cards</span>
+    <span class="tick tick-purple">💡 Manpower idle time averages 35% in untracked workshops</span>
+    <span class="tick tick-teal">📞 70% of lost customers return with structured follow-up</span>
+    <span class="tick tick-red">⚠ Avg dealership loses ₹10L+/month to unbilled jobs</span>
+    <span class="tick tick-orange">📋 OEM claim rejections cost ₹2–5L per quarter</span>
+    <span class="tick tick-green">✓ TBFC clients recover 98% of warranty value submitted</span>
+    <span class="tick tick-blue">🚗 Gate leakage = vehicles leaving without job cards</span>
+    <span class="tick tick-purple">💡 Manpower idle time averages 35% in untracked workshops</span>
+    <span class="tick tick-teal">📞 70% of lost customers return with structured follow-up</span>
+  </div>
+</div>
+
+<!-- MODULE CARDS -->
+<section class="section" id="modules">
+  <div class="wrapper">
+    <div class="section-header">
+      <div>
+        <div class="section-label">System Overview</div>
+        <div class="section-title">All modules — click to open live</div>
+      </div>
+      <div class="section-note">All links open in a new tab</div>
+    </div>
+
+    <div class="module-grid">
+
+      <!-- 01 Entry Exit — Blue -->
+      <div class="module-card m1">
+        <div class="module-card-header">
+          <div class="module-icon">🚗</div>
+          <div class="module-meta">
+            <div class="module-num">Module 01 — Security</div>
+            <div class="module-name">Entry &amp; Exit Control</div>
+          </div>
+        </div>
+        <p class="module-desc">Digital gate log with precise timestamps. Every vehicle movement matched to an authorized job card — zero gaps, zero unauthorized exits.</p>
+        <div class="module-pills">
+          <span class="pill">Gate entry</span>
+          <span class="pill">Movement tracking</span>
+          <span class="pill">Live audit</span>
+          <span class="pill">Secure exit</span>
+        </div>
+        <div class="module-footer">
+          <span class="module-url">ees.tbfc.co.in</span>
+          <a href="https://ees.tbfc.co.in/login" target="_blank" class="open-btn">
+            Open System
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 02 Job Card — Purple -->
+      <div class="module-card m2">
+        <div class="module-card-header">
+          <div class="module-icon">📋</div>
+          <div class="module-meta">
+            <div class="module-num">Module 02 &amp; 03 — Workflow</div>
+            <div class="module-name">Job Card &amp; OEM Claims</div>
+          </div>
+        </div>
+        <p class="module-desc">Real-time WIP tracking with colour-coded status flags. Digital approval workflows, warranty / AMC / FSB reconciliation, and claim ageing control.</p>
+        <div class="module-pills">
+          <span class="pill">Live WIP</span>
+          <span class="pill">Approval workflow</span>
+          <span class="pill">Warranty audit</span>
+          <span class="pill">TAT monitoring</span>
+        </div>
+        <div class="module-footer">
+          <span class="module-url">dealership360.tbfc.co.in</span>
+          <a href="https://dealership360.tbfc.co.in/auth/login" target="_blank" class="open-btn">
+            Open System
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 03 Service Connect — Green -->
+      <div class="module-card m3">
+        <div class="module-card-header">
+          <div class="module-icon">📞</div>
+          <div class="module-meta">
+            <div class="module-num">Module 06 &amp; 07 — Customer</div>
+            <div class="module-name">Service Connect &amp; CRM</div>
+          </div>
+        </div>
+        <p class="module-desc">Automated service reminders, lost customer recovery analysis, call performance monitoring, PSF complaint automation, and WSR tracking.</p>
+        <div class="module-pills">
+          <span class="pill">Service reminders</span>
+          <span class="pill">Lost recovery</span>
+          <span class="pill">PSF calling</span>
+          <span class="pill">WSR analysis</span>
+        </div>
+        <div class="module-footer">
+          <span class="module-url">service-calling.tbfc.co.in</span>
+          <a href="https://service-calling.tbfc.co.in/auth/login" target="_blank" class="open-btn">
+            Open System
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 04 Bodyshop — Amber -->
+      <div class="module-card m4">
+        <div class="module-card-header">
+          <div class="module-icon">🔧</div>
+          <div class="module-meta">
+            <div class="module-num">Bodyshop — Insurance</div>
+            <div class="module-name">Bodyshop Workflow Tracker</div>
+          </div>
+        </div>
+        <p class="module-desc">Stage-by-stage tracking: estimate → surveyor approval → work allocation → dent repair → painting → re-inspection → insurance delivery order.</p>
+        <div class="module-pills">
+          <span class="pill">Stage tracking</span>
+          <span class="pill">Insurance DO</span>
+          <span class="pill">Payment settlement</span>
+        </div>
+        <div class="module-footer">
+          <span class="module-url">Google Sheets — Live</span>
+          <a href="https://docs.google.com/spreadsheets/d/1mnUVF0q1iF36p9o-Psm4YEIE3cXeQyR88RRXZ-3Z_7Q/edit?gid=0#gid=0" target="_blank" class="open-btn">
+            Open Sheet
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 05 Outstanding — Red -->
+      <div class="module-card m5">
+        <div class="module-card-header">
+          <div class="module-icon">💰</div>
+          <div class="module-meta">
+            <div class="module-num">Module 04 — Financial</div>
+            <div class="module-name">Outstanding Control</div>
+          </div>
+        </div>
+        <p class="module-desc">Ageing dashboard across six buckets (below 15 days to above 365). Party-wise recovery tracking, credit accountability, and WhatsApp follow-up automation.</p>
+        <div class="module-pills">
+          <span class="pill">Ageing buckets</span>
+          <span class="pill">Party-wise OS</span>
+          <span class="pill">Credit control</span>
+          <span class="pill">WA alerts</span>
+        </div>
+        <div class="module-footer">
+          <span class="module-url">Google Sheets — Live</span>
+          <a href="https://docs.google.com/spreadsheets/d/1iBeb8BkZl4liQXLm-qEMcQpI_8m_cLslqs8fx1ZtTI8/edit?gid=837319136#gid=837319136" target="_blank" class="open-btn">
+            Open Sheet
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 06 PSF Complaint — Teal -->
+      <div class="module-card m6">
+        <div class="module-card-header">
+          <div class="module-icon">😊</div>
+          <div class="module-meta">
+            <div class="module-num">Module 07 — CRM</div>
+            <div class="module-name">PSF &amp; Complaint System</div>
+          </div>
+        </div>
+        <p class="module-desc">Post-service feedback capture, automated complaint allotment to the right department, TAT monitoring, category-wise analysis, and CRE resolution tracking.</p>
+        <div class="module-pills">
+          <span class="pill">PSF survey</span>
+          <span class="pill">Auto allotment</span>
+          <span class="pill">TAT tracking</span>
+          <span class="pill">CRE dashboard</span>
+        </div>
+        <div class="module-footer">
+          <span class="module-url">Google Sheets — Live</span>
+          <a href="https://docs.google.com/spreadsheets/d/15ozEzvX-M-UE5p2Ghm4b-cRBrZse6P3rnhwRDW6giwk/edit?gid=2076508484#gid=2076508484" target="_blank" class="open-btn">
+            Open Sheet
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 07 Manpower — Indigo -->
+      <div class="module-card m7">
+        <div class="module-card-header">
+          <div class="module-icon">👨‍🔧</div>
+          <div class="module-meta">
+            <div class="module-num">Module 05 &amp; 09 — Performance</div>
+            <div class="module-name">Manpower Efficiency</div>
+          </div>
+        </div>
+        <p class="module-desc">Technician billable hours vs available time, bay utilization, revenue per RO, repeat job tracking, discount and FOC control — daily accountability by name.</p>
+        <div class="module-pills">
+          <span class="pill">Tech billing</span>
+          <span class="pill">Bay utilization</span>
+          <span class="pill">Revenue per RO</span>
+          <span class="pill">FOC control</span>
+        </div>
+        <div class="module-footer">
+          <span class="module-url">Google Sheets — Live</span>
+          <a href="https://docs.google.com/spreadsheets/d/17qeg35lq-Vx6dqovW45bHkKX4fZl5MhFnZ7UOzhiXyk/edit?gid=1658092066#gid=1658092066" target="_blank" class="open-btn">
+            Open Sheet
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 08 Spare Parts — Cyan -->
+      <div class="module-card m8">
+        <div class="module-card-header">
+          <div class="module-icon">📦</div>
+          <div class="module-meta">
+            <div class="module-num">Module 08 — Inventory</div>
+            <div class="module-name">Spare Parts Dashboard</div>
+          </div>
+        </div>
+        <p class="module-desc">Parts consumption tracking, fast-mover analysis, branch-wise sales breakdown, and inventory variance control. Reduces dead stock and part leakage.</p>
+        <div class="module-pills">
+          <span class="pill">Consumption track</span>
+          <span class="pill">Fast movers</span>
+          <span class="pill">Branch sales</span>
+          <span class="pill">Variance control</span>
+        </div>
+        <div class="module-footer">
+          <span class="module-url">Google Sheets — Live</span>
+          <a href="https://docs.google.com/spreadsheets/d/1lj6wjptw9ZeFWJ39ZJN0t1GJOj9FTgRl-y1KuthWRNw/edit?gid=1870832511#gid=1870832511" target="_blank" class="open-btn">
+            Open Sheet
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 09 WhatsApp — WA Green -->
+      <div class="module-card m9">
+        <div class="module-card-header">
+          <div class="module-icon">💬</div>
+          <div class="module-meta">
+            <div class="module-num">Module 10 — Messaging</div>
+            <div class="module-name">WhatsApp Automation</div>
+          </div>
+        </div>
+        <p class="module-desc">Automated broadcast messaging, appointment confirmations, service due reminders, outstanding follow-ups, and two-way customer chat workflows.</p>
+        <div class="module-pills">
+          <span class="pill">Broadcast campaigns</span>
+          <span class="pill">Auto reminders</span>
+          <span class="pill">OS follow-up</span>
+          <span class="pill">2-way chat</span>
+        </div>
+        <div class="module-footer">
+          <span class="module-url">wa.skylight.net.in</span>
+          <a href="https://wa.skylight.net.in" target="_blank" class="open-btn">
+            Open System
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LIVE PREVIEW IFRAME SECTION -->
+<section class="iframe-section" id="live">
+  <div class="wrapper">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Live Preview</div>
+        <div class="section-title">View data dashboards inline</div>
+      </div>
+      <div class="section-note">Select a sheet or system to preview</div>
+    </div>
+
+    <div class="iframe-tabs">
+      <button class="tab-btn tb4 active" onclick="showTab('bodyshop', this)">🔧 Bodyshop</button>
+      <button class="tab-btn tb5" onclick="showTab('outstanding', this)">💰 Outstanding</button>
+      <button class="tab-btn tb6" onclick="showTab('psf', this)">😊 PSF &amp; Complaints</button>
+      <button class="tab-btn tb7" onclick="showTab('manpower', this)">👨‍🔧 Manpower</button>
+      <button class="tab-btn tb8" onclick="showTab('sparepartsframe', this)">📦 Spare Parts</button>
+      <button class="tab-btn tb1" onclick="showTab('ees', this)">🚗 Entry &amp; Exit</button>
+      <button class="tab-btn tb2" onclick="showTab('jobcard', this)">📋 Job Card</button>
+      <button class="tab-btn tb3" onclick="showTab('service', this)">📞 Service Connect</button>
+      <button class="tab-btn tb9" onclick="showTab('whatsapp', this)">💬 WhatsApp</button>
+    </div>
+
+    <!-- Bodyshop -->
+    <div class="iframe-panel p4 active" id="tab-bodyshop">
+      <div class="iframe-topbar">
+        <div class="iframe-topbar-title"><span class="dot"></span> Bodyshop Workflow Tracker — Live</div>
+        <a href="https://docs.google.com/spreadsheets/d/1mnUVF0q1iF36p9o-Psm4YEIE3cXeQyR88RRXZ-3Z_7Q/edit?gid=0#gid=0" target="_blank" class="iframe-link">
+          Open in Google Sheets
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+      <div class="iframe-notice">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        Sign in with your Google account to view live data. Or use the button above to open directly.
+      </div>
+      <iframe class="sheet-embed" src="https://docs.google.com/spreadsheets/d/1mnUVF0q1iF36p9o-Psm4YEIE3cXeQyR88RRXZ-3Z_7Q/edit?rm=minimal&gid=0#gid=0" allowfullscreen title="Bodyshop Workflow Tracker"></iframe>
+    </div>
+
+    <!-- Outstanding -->
+    <div class="iframe-panel p5" id="tab-outstanding">
+      <div class="iframe-topbar">
+        <div class="iframe-topbar-title"><span class="dot"></span> Outstanding Control Dashboard — Live</div>
+        <a href="https://docs.google.com/spreadsheets/d/1iBeb8BkZl4liQXLm-qEMcQpI_8m_cLslqs8fx1ZtTI8/edit?gid=837319136#gid=837319136" target="_blank" class="iframe-link">
+          Open in Google Sheets
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+      <div class="iframe-notice">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        Sign in with your Google account to view live data. Or use the button above to open directly.
+      </div>
+      <iframe class="sheet-embed" src="https://docs.google.com/spreadsheets/d/1iBeb8BkZl4liQXLm-qEMcQpI_8m_cLslqs8fx1ZtTI8/edit?rm=minimal&gid=837319136#gid=837319136" allowfullscreen title="Outstanding Control"></iframe>
+    </div>
+
+    <!-- PSF -->
+    <div class="iframe-panel p6" id="tab-psf">
+      <div class="iframe-topbar">
+        <div class="iframe-topbar-title"><span class="dot"></span> PSF &amp; Complaint System — Live</div>
+        <a href="https://docs.google.com/spreadsheets/d/15ozEzvX-M-UE5p2Ghm4b-cRBrZse6P3rnhwRDW6giwk/edit?gid=2076508484#gid=2076508484" target="_blank" class="iframe-link">
+          Open in Google Sheets
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+      <div class="iframe-notice">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        Sign in with your Google account to view live data. Or use the button above to open directly.
+      </div>
+      <iframe class="sheet-embed" src="https://docs.google.com/spreadsheets/d/15ozEzvX-M-UE5p2Ghm4b-cRBrZse6P3rnhwRDW6giwk/edit?rm=minimal&gid=2076508484#gid=2076508484" allowfullscreen title="PSF Complaint System"></iframe>
+    </div>
+
+    <!-- Manpower -->
+    <div class="iframe-panel p7" id="tab-manpower">
+      <div class="iframe-topbar">
+        <div class="iframe-topbar-title"><span class="dot"></span> Manpower Efficiency Dashboard — Live</div>
+        <a href="https://docs.google.com/spreadsheets/d/17qeg35lq-Vx6dqovW45bHkKX4fZl5MhFnZ7UOzhiXyk/edit?gid=1658092066#gid=1658092066" target="_blank" class="iframe-link">
+          Open in Google Sheets
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+      <div class="iframe-notice">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        Sign in with your Google account to view live data. Or use the button above to open directly.
+      </div>
+      <iframe class="sheet-embed" src="https://docs.google.com/spreadsheets/d/17qeg35lq-Vx6dqovW45bHkKX4fZl5MhFnZ7UOzhiXyk/edit?rm=minimal&gid=1658092066#gid=1658092066" allowfullscreen title="Manpower Efficiency"></iframe>
+    </div>
+
+    <!-- Spare Parts -->
+    <div class="iframe-panel p8" id="tab-sparepartsframe">
+      <div class="iframe-topbar">
+        <div class="iframe-topbar-title"><span class="dot"></span> Spare Parts Dashboard — Live</div>
+        <a href="https://docs.google.com/spreadsheets/d/1lj6wjptw9ZeFWJ39ZJN0t1GJOj9FTgRl-y1KuthWRNw/edit?gid=1870832511#gid=1870832511" target="_blank" class="iframe-link">
+          Open in Google Sheets
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+      <div class="iframe-notice">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        Sign in with your Google account to view live data. Or use the button above to open directly.
+      </div>
+      <iframe class="sheet-embed" src="https://docs.google.com/spreadsheets/d/1lj6wjptw9ZeFWJ39ZJN0t1GJOj9FTgRl-y1KuthWRNw/edit?rm=minimal&gid=1870832511#gid=1870832511" allowfullscreen title="Spare Parts Dashboard"></iframe>
+    </div>
+
+    <!-- EES -->
+    <div class="iframe-panel p1" id="tab-ees">
+      <div class="iframe-topbar">
+        <div class="iframe-topbar-title"><span class="dot"></span> Entry &amp; Exit Control System</div>
+        <a href="https://ees.tbfc.co.in/login" target="_blank" class="iframe-link">Open App</a>
+      </div>
+      <div class="app-placeholder">
+        <div class="app-placeholder-icon">🚗</div>
+        <h3>Entry &amp; Exit Control System</h3>
+        <p>This web application requires authentication. Click below to open the live system in a new tab and log in with your TBFC credentials.</p>
+        <a href="https://ees.tbfc.co.in/login" target="_blank" class="open-app-btn">Open Live System →</a>
+      </div>
+    </div>
+
+    <!-- Job Card -->
+    <div class="iframe-panel p2" id="tab-jobcard">
+      <div class="iframe-topbar">
+        <div class="iframe-topbar-title"><span class="dot"></span> Job Card &amp; OEM Claims — Dealership360</div>
+        <a href="https://dealership360.tbfc.co.in/auth/login" target="_blank" class="iframe-link">Open App</a>
+      </div>
+      <div class="app-placeholder">
+        <div class="app-placeholder-icon">📋</div>
+        <h3>Job Card &amp; OEM Claims (Dealership360)</h3>
+        <p>This web application requires authentication. Click below to open the live system in a new tab and log in with your TBFC credentials.</p>
+        <a href="https://dealership360.tbfc.co.in/auth/login" target="_blank" class="open-app-btn">Open Live System →</a>
+      </div>
+    </div>
+
+    <!-- Service Connect -->
+    <div class="iframe-panel p3" id="tab-service">
+      <div class="iframe-topbar">
+        <div class="iframe-topbar-title"><span class="dot"></span> Service Connect &amp; CRM</div>
+        <a href="https://service-calling.tbfc.co.in/auth/login" target="_blank" class="iframe-link">Open App</a>
+      </div>
+      <div class="app-placeholder">
+        <div class="app-placeholder-icon">📞</div>
+        <h3>Service Connect &amp; CRM</h3>
+        <p>This web application requires authentication. Click below to open the live system in a new tab and log in with your TBFC credentials.</p>
+        <a href="https://service-calling.tbfc.co.in/auth/login" target="_blank" class="open-app-btn">Open Live System →</a>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="iframe-panel p9" id="tab-whatsapp">
+      <div class="iframe-topbar">
+        <div class="iframe-topbar-title"><span class="dot"></span> WhatsApp Automation — Skylight</div>
+        <a href="https://wa.skylight.net.in" target="_blank" class="iframe-link">Open App</a>
+      </div>
+      <div class="app-placeholder">
+        <div class="app-placeholder-icon">💬</div>
+        <h3>WhatsApp Automation</h3>
+        <p>This web application requires authentication. Click below to open the live system in a new tab and log in with your TBFC credentials.</p>
+        <a href="https://wa.skylight.net.in" target="_blank" class="open-app-btn">Open Live System →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROI STRIP -->
+<div class="roi-strip" id="roi">
+  <div class="roi-inner">
+    <div class="roi-eyebrow">Why dealerships choose TBFC</div>
+    <div class="roi-title">Every rupee recovered.<br>Every vehicle accounted for.</div>
+    <div class="roi-sub">These are real outcomes from dealerships running TBFC across Tata, Hyundai, Mahindra, Kia &amp; MG networks.</div>
+
+    <div class="roi-grid">
+      <div class="roi-card roi-highlight">
+        <div class="roi-icon">📋</div>
+        <div class="roi-num">↓ 98%</div>
+        <div class="roi-label">OEM Claim Rejections</div>
+        <div class="roi-desc">Structured, verified warranty &amp; AMC submissions. Every claim goes in correctly — the first time.</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-icon">💸</div>
+        <div class="roi-num">↓ 95%</div>
+        <div class="roi-label">Revenue Leakage</div>
+        <div class="roi-desc">Unbilled jobs and parts auto-flagged before invoice closes. No job card escapes billing.</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-icon">⏱</div>
+        <div class="roi-num">↑ 25%</div>
+        <div class="roi-label">Labour Recovery</div>
+        <div class="roi-desc">Technician billable hours tracked daily. Every advisor's productivity visible to management.</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-icon">🚗</div>
+        <div class="roi-num">100%</div>
+        <div class="roi-label">Gate Accountability</div>
+        <div class="roi-desc">Every vehicle movement timestamped and matched to a job card. Zero unauthorized exits.</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-icon">📦</div>
+        <div class="roi-num">↓ 40%</div>
+        <div class="roi-label">Parts Inventory Variance</div>
+        <div class="roi-desc">Consumption tracking catches pilferage and phantom parts. Dead stock drops, turnover rises.</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-icon">📞</div>
+        <div class="roi-num">↑ 70%</div>
+        <div class="roi-label">Lost Customer Return</div>
+        <div class="roi-desc">Structured PSF calling and service reminders bring back customers who stopped returning.</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-icon">💰</div>
+        <div class="roi-num">↓ 60%</div>
+        <div class="roi-label">Outstanding Ageing</div>
+        <div class="roi-desc">Automated WhatsApp follow-ups and ageing dashboards cut overdue receivables significantly.</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-icon">🔧</div>
+        <div class="roi-num">↓ 50%</div>
+        <div class="roi-label">Bodyshop TAT</div>
+        <div class="roi-desc">Stage-wise tracking eliminates idle time between surveyor approval and repair start.</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-icon">💬</div>
+        <div class="roi-num">3×</div>
+        <div class="roi-label">Customer Response Rate</div>
+        <div class="roi-desc">WhatsApp automation delivers 3× higher customer response vs phone calls alone.</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-icon">📊</div>
+        <div class="roi-num">10–15%</div>
+        <div class="roi-label">Warranty Revenue Saved</div>
+        <div class="roi-desc">Industry average lost to poor documentation — TBFC closes this gap permanently.</div>
+      </div>
+    </div>
+
+    <!-- CONVERSION CTA -->
+    <div class="roi-cta-box">
+      <div class="roi-cta-left">
+        <div class="roi-cta-title">Ready to see this on your numbers?</div>
+        <div class="roi-cta-sub">We run a free 30-minute dealership audit — showing exactly where your revenue is leaking and what TBFC will recover.</div>
+      </div>
+      <div class="roi-cta-right">
+        <a href="tel:+917703916454" class="roi-cta-btn">📞 Book Free Audit Call</a>
+        <a href="mailto:info@tbfc.co.in" class="roi-cta-btn-outline">✉ Send Enquiry</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">TBFC Business Solutions Pvt. Ltd.</div>
+  <div class="footer-contact">
+    <a href="mailto:info@tbfc.co.in">info@tbfc.co.in</a>
+    <a href="tel:+917703916454">+91 77039 16454</a>
+    <a href="https://www.tbfc.co.in" target="_blank">www.tbfc.co.in</a>
+  </div>
+  <div class="footer-copy">Workshop Control Division — Client Demo</div>
+</footer>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.iframe-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('live').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+</body>
+</html>
